@@ -9,6 +9,9 @@ NOTE = (
 
 
 def main() -> None:
+    # The gate accepts 1 to 140 characters; fail loudly rather than
+    # ever writing a note that would be judged invalid.
+    assert 1 <= len(NOTE) <= 140, len(NOTE)
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     # Clear stale files inside the output directory, never the directory itself.
